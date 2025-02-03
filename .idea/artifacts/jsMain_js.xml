@@ -1,0 +1,6 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="jsMain-js">
+    <output-path>$PROJECT_DIR$/jsMain/build/libs</output-path>
+    <root id="archive" name="jsMain-js.jar" />
+  </artifact>
+</component>

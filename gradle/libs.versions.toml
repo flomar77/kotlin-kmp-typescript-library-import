@@ -1,0 +1,31 @@
+# Naming convention from here: https://blog.gradle.org/best-practices-naming-version-catalog-entries
+# For updating dependencies, look here: UPDATE.md
+[versions]
+kotlin = "2.1.0"
+kotlinWrappers = "1.0.0-pre.860"
+kfcWebpack = "8.10.0"
+node = "22.0.0"
+npm = "10.9.2"
+
+[libraries]
+# Multiplatform
+## Implementation
+kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.8.0"}
+
+# Kotlin/JS
+kotlinWrappers-bom = { module = "org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom", version.ref = "kotlinWrappers" }
+kotlinWrappers-react = { module = "org.jetbrains.kotlin-wrappers:kotlin-react"}
+kotlinWrappers-reactDom = { module = "org.jetbrains.kotlin-wrappers:kotlin-react-dom"}
+
+[bundles]
+kotlinWrappers = ["kotlinWrappers-react", "kotlinWrappers-reactDom"]
+
+[plugins]
+kotlin-multiplatform-plugin = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin"}
+kotlin-jvm-plugin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin"}
+
+# Kotlin JS
+kfc-latestWebpack-plugin = { id = "io.github.turansky.kfc.latest-webpack", version.ref = "kfcWebpack"}
+
+# Typescript
+nodeGradle-node-plugin = { id = "com.github.node-gradle.node", version = "7.1.0"}
