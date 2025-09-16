@@ -19,16 +19,16 @@ node {
 }
 
 val npmInstallTask: Task = project(":typescript").tasks["npmInstall"]
-val buildCommonDist: Task = project(":common").tasks["jsNodeProductionLibraryDistribution"]
+// val buildCommonDist: Task = project(":common").tasks["jsNodeProductionLibraryDistribution"]
 
 tasks.getByName("npmInstall") {
     outputs.upToDateWhen { false }
-    mustRunAfter(buildCommonDist)
+//    mustRunAfter(buildCommonDist)
 }
 
 val npmRunViteBuild =
     tasks.register<NpmTask>("npmRunViteBuild") {
-        dependsOn(buildCommonDist)
+//        dependsOn(buildCommonDist)
         dependsOn(npmInstallTask)
         args.set(listOf("run", "build"))
         doFirst { project.logger.lifecycle("# TYPESCRIPT: MY-LIBRARY DISTRIBUTION BUILD STARTED") }
@@ -43,7 +43,7 @@ val npmRunViteBuild =
 */
 rootProject.rootProject.plugins.withType<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin> {
     rootProject.rootProject.tasks.named("kotlinNpmInstall").configure {
-        mustRunAfter(":typescript:npmRunViteBuild")
+//        mustRunAfter(":typescript:npmRunViteBuild")
         outputs.upToDateWhen { false }
     }
     rootProject.rootProject.tasks.named("kotlinYarnSetup").configure {
@@ -58,9 +58,9 @@ rootProject.rootProject.plugins.withType<org.jetbrains.kotlin.gradle.targets.js.
     }
     rootProject.rootProject.tasks.named("rootPackageJson").configure {
         outputs.upToDateWhen { false }
-        doLast {
-            JsBuildUtils().addComponentsLibraryToWorkspaces()
-        }
+//        doLast {
+//            JsBuildUtils().addComponentsLibraryToWorkspaces()
+//        }
     }
 }
 

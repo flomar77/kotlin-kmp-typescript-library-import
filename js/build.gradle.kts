@@ -1,47 +1,55 @@
-import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
-
 repositories {
     mavenCentral()
 }
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform.plugin)
-    alias(libs.plugins.kfc.latestWebpack.plugin)
+    id("dev.opensavvy.vite.kotlin") version "0.6.3"
 
     distribution
 }
 
 kotlin {
     js {
+//        TEST 1
+        useEsModules()
         binaries.executable()
-        browser {
-            // See further webpack config in all files in the directory /webpack.config.d
-            commonWebpackConfig {
-                outputFileName = "main.js"
-                showProgress = false
-                mode = KotlinWebpackConfig.Mode.DEVELOPMENT
-            }
-
-            webpackTask {}
-            testTask {}
-        }
+        browser {}
     }
     sourceSets {
         val jsMain by getting {
             dependencies {
-                implementation(project(":common"))
+//                implementation(project(":common"))
                 implementation(libs.kotlinx.serializationJson)
 
                 implementation(project.dependencies.enforcedPlatform(libs.kotlinWrappers.bom))
                 implementation(libs.bundles.kotlinWrappers)
+//                implementation(libs.kotlin.stdlibJs)
+
+                /*
+                JS/TS dependencies are not supported by libs.versions.toml. If you find a way, please add them to the build.gradle.toml
+                and remove this comment.
+                 */
+                implementation(npm("react", libs.versions.react.get()))
+                implementation(npm("react-dom", libs.versions.react.get()))
+                implementation(npm("@vitejs/plugin-react", "5.0.2"))
             }
         }
     }
 }
 
-tasks.getByName("jsProcessResources") {
-    dependsOn(":typescript:npmRunViteBuild")
+// TEST 2
+vite {
+    plugin("@vitejs/plugin-react", "react", "5.0.2")
+    version.set("7.1.5")
+    server {
+        port = 3003
+    }
 }
+
+// tasks.getByName("jsProcessResources") {
+//    dependsOn(":typescript:npmRunViteBuild")
+// }
 
 project.plugins.withType<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin> {
     project.the<org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec>().version = libs.versions.node

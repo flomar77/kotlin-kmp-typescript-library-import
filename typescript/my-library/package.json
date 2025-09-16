@@ -19,8 +19,8 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^3.2.2",
@@ -52,11 +52,8 @@
     "vite-plugin-dts": "^4.2.1",
     "vite-plugin-lib-inject-css": "^2.1.1"
   },
-  "dependencies": {
-    "common-module": "file:../../common/build/dist/js/productionLibrary"
-  },
   "engine": {
-    "node": "22.0.0",
+    "node": "22.12.0",
     "npm": "^10"
   }
 }

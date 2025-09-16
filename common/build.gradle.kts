@@ -9,11 +9,9 @@ plugins {
 }
 
 kotlin {
-    jvm {
-        withJava()
-    }
     js {
-        moduleName = "common-module"
+        version = "0.0.1"
+        outputModuleName = "common-module"
         compilerOptions {
             target = "es2015"
         }
@@ -21,4 +19,7 @@ kotlin {
         binaries.library()
         nodejs()
     }
+//    js(IR) {
+//        browser()
+//    }
 }

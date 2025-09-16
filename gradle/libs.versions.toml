@@ -1,11 +1,12 @@
 # Naming convention from here: https://blog.gradle.org/best-practices-naming-version-catalog-entries
 # For updating dependencies, look here: UPDATE.md
 [versions]
-kotlin = "2.1.0"
-kotlinWrappers = "1.0.0-pre.860"
+kotlin = "2.1.21"
+kotlinWrappers = "2025.6.5"
 kfcWebpack = "8.10.0"
-node = "22.0.0"
+node = "22.16.0"
 npm = "10.9.2"
+react = "~19.1.1"
 
 [libraries]
 # Multiplatform
@@ -16,6 +17,7 @@ kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serializat
 kotlinWrappers-bom = { module = "org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom", version.ref = "kotlinWrappers" }
 kotlinWrappers-react = { module = "org.jetbrains.kotlin-wrappers:kotlin-react"}
 kotlinWrappers-reactDom = { module = "org.jetbrains.kotlin-wrappers:kotlin-react-dom"}
+kotlin-stdlibJs = { module = "org.jetbrains.kotlin:kotlin-stdlib-js", version.ref = "kotlin" }
 
 [bundles]
 kotlinWrappers = ["kotlinWrappers-react", "kotlinWrappers-reactDom"]
